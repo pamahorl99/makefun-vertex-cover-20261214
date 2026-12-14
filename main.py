@@ -1,4 +1,4 @@
-from os import listdir
+from os import environ, listdir
 import sys
 
 BITS = [1 << i for i in range(40)]
@@ -200,16 +200,18 @@ def solve(data):
 
 
 def main():
+    in_dir = environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        names = listdir("/input")
+        names = listdir(in_dir)
     except OSError:
         names = []
     if names:
         name = names[0]
-        with open("/input/" + name, "rb") as f:
+        with open(in_dir + "/" + name, "rb") as f:
             data = f.read()
         stem = name.rsplit(".", 1)[0]
-        with open("/output/" + stem + ".out", "wb") as f:
+        with open(out_dir + "/" + stem + ".out", "wb") as f:
             f.write(solve(data))
     else:
         sys.stdout.buffer.write(solve(sys.stdin.buffer.read()))
